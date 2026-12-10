@@ -16,7 +16,12 @@
     "@marp-team/marp-cli": "^4.5.1"
   },
   "overrides": {
-    "@puppeteer/browsers": "3.2.2",
-    "@xmldom/xmldom": "0.9.12"
+    "@puppeteer/browsers": "3.3.2",
+    "@xmldom/xmldom": "0.9.12",
+    "katex": "0.19.1",
+    "markdown-it": "14.3.3",
+    "puppeteer-core": "26.1.0",
+    "ws": "8.23.2",
+    "zod": "4.6.7"
   }
 }
