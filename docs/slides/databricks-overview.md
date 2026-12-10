@@ -31,8 +31,8 @@ section.divider {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: #2563eb;
+  color: #eff6ff;
 }
 
 section.divider h1 {
@@ -42,12 +42,12 @@ section.divider h1 {
 }
 
 section.divider p {
-  color: #cbd5e1;
+  color: #dbeafe;
   font-size: 1.05em;
 }
 
 section.divider::after {
-  color: #94a3b8;
+  color: #bfdbfe;
 }
 </style>
 
@@ -63,9 +63,8 @@ The main Databricks products behind each layer of the stack.
 
 <!--
 A closer look at one vendor. The deck opens with the four ways Neo4j connects
-to Databricks. The middle sections follow the stack from the bottom up: data
-first, then context, Genie, agents, and governance. The last section shows
-where Neo4j plugs in.
+to Databricks and where Neo4j plugs in. The later sections follow the stack
+from the bottom up: data first, then context, Genie, agents, and governance.
 
 Checked on December 9, 2026. Source material: cloud-integration/hyperscaler.md,
 cloud-integration/databricks/current/briefing/genie-briefing-draft.md, and
@@ -106,6 +105,148 @@ can call the graph as a tool.
 Genie Agents can attach MCP servers registered in Unity Gateway. That feature
 reached GA on November 20, 2026. Attaching the Neo4j MCP Server to a Genie
 Agent is untested.
+-->
+
+---
+
+![bg contain](./images/databricks-overview/proposal-a-federation-band.svg)
+
+<!--
+The diagram shows two ways the platforms connect.
+
+- Solid arrows: The Spark Connector moves lakehouse data into Neo4j to build
+  the graph. It then writes graph results back to lakehouse tables.
+- Dashed arrows: Databricks users run federated SQL against the graph in
+  Neo4j without copying it. Unity Catalog manages credentials and audit.
+- Right side: Genie and Agent Bricks agents use the enriched tables and the
+  graph. Agent Bricks agents are built in code and run on Databricks Apps.
+-->
+
+---
+
+![bg contain](./images/databricks-overview/elt-spark-connector-virtual-graph.svg)
+
+<!--
+The medallion architecture organizes lakehouse data in three layers. Bronze
+holds raw data, Silver holds cleaned tables, and Gold holds curated business
+tables.
+
+- Silver to Neo4j: The Spark Connector loads cleaned Silver tables into Neo4j
+  to build the graph.
+- Neo4j to Gold: Neo4j writes graph results, such as hidden supplier
+  dependencies, back to Gold tables. Genie Agents answer from those tables.
+- Virtual Graph: Virtual Graph queries Silver and Gold tables as a graph
+  without copying them. It combines them with the graph data in Neo4j.
+-->
+
+---
+
+## Graph Results Reach Business Users in Genie One
+
+![bg right:45% contain](./images/databricks-overview/genie-one-ontology.png)
+
+- **Enrich:** Neo4j ran graph similarity over customer payment behavior.
+- **Write back:** Neo4j wrote the results to lakehouse tables.
+- **Answer:** Genie One flagged 8 customers before the standard invoice rule tripped.
+- **Context:** Genie Ontology recorded the business definition and cited it.
+
+<!--
+A business user asked Genie One to classify customer risk. This works today.
+
+- A Genie Agent named Supplier Risk and Financial Analysis is built on the
+  enriched customer and supplier tables.
+- Each of the 8 customers has at least half of its 10 closest payment peers
+  already delinquent. The graph catches the resemblance before the
+  last-three-invoices rule trips.
+- A second finding ranks customers exposed to defaults through ownership
+  stakes.
+- Domains classified the data into the supplier_risk and customer areas.
+  Databricks then auto-created an ontology snippet that names the governed
+  table holding exposure totals.
+
+The Neo4j MCP Server was also added to Genie One. It is not shown here.
+-->
+
+
+---
+
+![bg contain](./images/databricks-overview/agentic-services-layer-v2.svg)
+
+<!--
+Neo4j complements Genie Ontology. It does not replace it.
+
+- Databricks-native: Genie Ontology mines context automatically. Genie
+  Agents chat over an authored, governed slice.
+- Neo4j knowledge layer: The Semantic Map and Knowledge Graph hold authored
+  concepts, rules, and paths. Agents query them at runtime through MCP.
+- Control surface: Unity Catalog domains and metric views govern both sides.
+- Agent Memory: Neo4j Agent Memory with Genie One is untested.
+-->
+
+---
+
+![bg contain](./images/databricks-overview/high-level-a-supervisor-topology.svg)
+
+<!--
+A supervisor agent built in code with the Agent Bricks CLI routes each
+question to where the answer lives. The no-code Supervisor Agent became legacy
+on October 12, 2026. Our inference: a Genie Agent with subagents and MCP tools
+could play the same role.
+
+- Genie Agent: Genie handles measurement questions with governed SQL over
+  Delta tables.
+- Neo4j Semantic Map: The map holds the domain model and business rules
+  across the lakehouse and the graph.
+- GraphRAG: GraphRAG runs vector search on document chunks, then a graph
+  traversal.
+- Loop: Every tool returns to the supervisor. The supervisor can call again
+  until the question is covered.
+- Agent Memory: The supervisor reads Neo4j Agent Memory before routing and
+  writes to it after the answer. The dashed line is the only write path.
+-->
+
+---
+
+## Neo4j Reaches Each Databricks Agent Surface
+
+- **Genie One:** Genie One queries the graph live through the Neo4j MCP Server.
+- **Genie Agents:** Genie Agents answer multi-hop questions from graph-enriched tables and can attach the Neo4j MCP Server as a tool.
+- **Supervisor agents:** A supervisor agent built with the Agent Bricks CLI sends relationship questions to the Neo4j MCP Server.
+- **Custom agents:** Custom agents on Databricks Apps use the Neo4j libraries and the MCP Server.
+- **Unity Gateway:** Unity Gateway monitors calls to the Neo4j MCP Server like any other tool.
+- **Open relationships:** The business owns its relationship model and queries it with Cypher.
+
+<!--
+The Genie Agents pattern has resonated well with Databricks.
+
+The last bullet answers the openness gap in Genie Ontology. The mined
+relationship layer can't be queried or exported. A Neo4j graph can be queried
+with Cypher and moved across platforms.
+
+Once Databricks accepts the Unity Catalog Connector, Neo4j connects to Genie
+Ontology and Genie Agents directly as a foreign catalog.
+
+Open items:
+- Timing for Databricks to accept Neo4j as an official federation source.
+- Attaching the Neo4j MCP Server to a Genie Agent as an MCP tool is untested.
+- Neo4j Agent Memory with Genie One is untested. It would connect through the
+  Agent Memory MCP server.
+-->
+
+---
+
+![bg contain](./images/databricks-overview/enterprise-agentic-reference-architecture-v2.svg)
+
+<!--
+This reference architecture shows where Neo4j sits in the Databricks stack.
+
+- Agentic services: The Neo4j knowledge layer sits beside Genie Ontology,
+  under Genie One, Genie Agents, and Agent Bricks.
+- Neo4j integration: The MCP Server, Spark Connector, and Data Import connect
+  the graph to the platform.
+- Agentic data: Virtual Graph and Neo4j AuraDB sit beside Lakeflow,
+  Lakehouse, and Lakebase.
+- Governance: Unity Catalog and Unity Gateway govern both sides.
 -->
 
 ---
@@ -646,154 +787,4 @@ Both agents need a map of how things connect. DevOps Agent builds an
 application topology. The ZeroOps launch blog points to Unity Catalog lineage.
 Lineage is a map of how tables, jobs, and pipelines connect, which is what a
 graph stores. That point is our inference from the vendor pages.
--->
-
----
-
-<!-- _class: divider -->
-
-# Where Neo4j Plugs In
-
-The graph adds relationships that every Databricks agent surface can query.
-
----
-
-![bg contain](./images/databricks-overview/proposal-a-federation-band.svg)
-
-<!--
-The diagram shows two ways the platforms connect.
-
-- Solid arrows: The Spark Connector moves lakehouse data into Neo4j to build
-  the graph. It then writes graph results back to lakehouse tables.
-- Dashed arrows: Databricks users run federated SQL against the graph in
-  Neo4j without copying it. Unity Catalog manages credentials and audit.
-- Right side: Genie and Agent Bricks agents use the enriched tables and the
-  graph. Agent Bricks agents are built in code and run on Databricks Apps.
--->
-
----
-
-![bg contain](./images/databricks-overview/elt-spark-connector-virtual-graph.svg)
-
-<!--
-The medallion architecture organizes lakehouse data in three layers. Bronze
-holds raw data, Silver holds cleaned tables, and Gold holds curated business
-tables.
-
-- Silver to Neo4j: The Spark Connector loads cleaned Silver tables into Neo4j
-  to build the graph.
-- Neo4j to Gold: Neo4j writes graph results, such as hidden supplier
-  dependencies, back to Gold tables. Genie Agents answer from those tables.
-- Virtual Graph: Virtual Graph queries Silver and Gold tables as a graph
-  without copying them. It combines them with the graph data in Neo4j.
--->
-
----
-
-## Graph Results Reach Business Users in Genie One
-
-![bg right:45% contain](./images/databricks-overview/genie-one-ontology.png)
-
-- **Enrich:** Neo4j ran graph similarity over customer payment behavior.
-- **Write back:** Neo4j wrote the results to lakehouse tables.
-- **Answer:** Genie One flagged 8 customers before the standard invoice rule tripped.
-- **Context:** Genie Ontology recorded the business definition and cited it.
-
-<!--
-A business user asked Genie One to classify customer risk. This works today.
-
-- A Genie Agent named Supplier Risk and Financial Analysis is built on the
-  enriched customer and supplier tables.
-- Each of the 8 customers has at least half of its 10 closest payment peers
-  already delinquent. The graph catches the resemblance before the
-  last-three-invoices rule trips.
-- A second finding ranks customers exposed to defaults through ownership
-  stakes.
-- Domains classified the data into the supplier_risk and customer areas.
-  Databricks then auto-created an ontology snippet that names the governed
-  table holding exposure totals.
-
-The Neo4j MCP Server was also added to Genie One. It is not shown here.
--->
-
-
----
-
-![bg contain](./images/databricks-overview/agentic-services-layer-v2.svg)
-
-<!--
-Neo4j complements Genie Ontology. It does not replace it.
-
-- Databricks-native: Genie Ontology mines context automatically. Genie
-  Agents chat over an authored, governed slice.
-- Neo4j knowledge layer: The Semantic Map and Knowledge Graph hold authored
-  concepts, rules, and paths. Agents query them at runtime through MCP.
-- Control surface: Unity Catalog domains and metric views govern both sides.
-- Agent Memory: Neo4j Agent Memory with Genie One is untested.
--->
-
----
-
-![bg contain](./images/databricks-overview/high-level-a-supervisor-topology.svg)
-
-<!--
-A supervisor agent built in code with the Agent Bricks CLI routes each
-question to where the answer lives. The no-code Supervisor Agent became legacy
-on October 12, 2026. Our inference: a Genie Agent with subagents and MCP tools
-could play the same role.
-
-- Genie Agent: Genie handles measurement questions with governed SQL over
-  Delta tables.
-- Neo4j Semantic Map: The map holds the domain model and business rules
-  across the lakehouse and the graph.
-- GraphRAG: GraphRAG runs vector search on document chunks, then a graph
-  traversal.
-- Loop: Every tool returns to the supervisor. The supervisor can call again
-  until the question is covered.
-- Agent Memory: The supervisor reads Neo4j Agent Memory before routing and
-  writes to it after the answer. The dashed line is the only write path.
--->
-
----
-
-## Neo4j Reaches Each Databricks Agent Surface
-
-- **Genie One:** Genie One queries the graph live through the Neo4j MCP Server.
-- **Genie Agents:** Genie Agents answer multi-hop questions from graph-enriched tables and can attach the Neo4j MCP Server as a tool.
-- **Supervisor agents:** A supervisor agent built with the Agent Bricks CLI sends relationship questions to the Neo4j MCP Server.
-- **Custom agents:** Custom agents on Databricks Apps use the Neo4j libraries and the MCP Server.
-- **Unity Gateway:** Unity Gateway monitors calls to the Neo4j MCP Server like any other tool.
-- **Open relationships:** The business owns its relationship model and queries it with Cypher.
-
-<!--
-The Genie Agents pattern has resonated well with Databricks.
-
-The last bullet answers the openness gap in Genie Ontology. The mined
-relationship layer can't be queried or exported. A Neo4j graph can be queried
-with Cypher and moved across platforms.
-
-Once Databricks accepts the Unity Catalog Connector, Neo4j connects to Genie
-Ontology and Genie Agents directly as a foreign catalog.
-
-Open items:
-- Timing for Databricks to accept Neo4j as an official federation source.
-- Attaching the Neo4j MCP Server to a Genie Agent as an MCP tool is untested.
-- Neo4j Agent Memory with Genie One is untested. It would connect through the
-  Agent Memory MCP server.
--->
-
----
-
-![bg contain](./images/databricks-overview/enterprise-agentic-reference-architecture-v2.svg)
-
-<!--
-This reference architecture shows where Neo4j sits in the Databricks stack.
-
-- Agentic services: The Neo4j knowledge layer sits beside Genie Ontology,
-  under Genie One, Genie Agents, and Agent Bricks.
-- Neo4j integration: The MCP Server, Spark Connector, and Data Import connect
-  the graph to the platform.
-- Agentic data: Virtual Graph and Neo4j AuraDB sit beside Lakeflow,
-  Lakehouse, and Lakebase.
-- Governance: Unity Catalog and Unity Gateway govern both sides.
 -->
