@@ -31,23 +31,23 @@ section.divider {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: #45b3c6;
-  color: #ffffff;
+  background: #ffffff;
+  color: #000000;
 }
 
 section.divider h1 {
-  color: #f8fafc;
+  color: #000000;
   font-size: 2.1em;
   border: none;
 }
 
 section.divider p {
-  color: #ffffff;
+  color: #000000;
   font-size: 1.05em;
 }
 
 section.divider::after {
-  color: #ffffff;
+  color: #000000;
 }
 </style>
 
