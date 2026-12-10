@@ -183,6 +183,7 @@ How the Databricks services connect to Neo4j. Each hop is a service boundary, no
 ```
 
 - **Databricks Apps demo client** is the entry point. It calls the serving endpoint and never touches Neo4j directly.
+
 - **Databricks Model Serving endpoint** hosts the LangGraph agent as an MLflow ChatAgent. It queries Neo4j live through the **neo4j Python driver**, not through a Spark Connector.
 - **Foundation Model API** and **BGE Embeddings** sit off to the right. The endpoint calls them for reasoning and vector search, with no Neo4j connection of their own.
 - **Neo4j** holds the product knowledge graph and the agent memory graph. It is queried live at request time.
