@@ -59,7 +59,7 @@ const decks = [
     label: "Slide deck",
     title: "Databricks Main Services",
     description:
-      "The main Databricks products behind each layer of the data and AI stack, from Delta, Iceberg, and Lakebase to Genie Ontology, Genie One, Agent Bricks, and Unity Gateway. The deck ends with the four Neo4j connectors and where Neo4j plugs into each Databricks agent surface.",
+      "The main Databricks products behind each layer of the data and AI stack, from Delta, Iceberg, and Lakebase to Genie Ontology, Genie One, Agent Bricks, and Unity Gateway. The deck opens with the four Neo4j connectors and ends with where Neo4j plugs into each Databricks agent surface.",
     tags: ["Databricks", "Genie", "Unity Catalog", "Neo4j connectors"],
     actions: [
       {
