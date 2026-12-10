@@ -42,7 +42,7 @@
 
 <!-- supervisor -->
 <g filter="url(#card-shadow)"><rect x="204" y="148" width="520" height="70" rx="8" fill="white" stroke="#D2D6DB" stroke-width="1"/></g>
-<text x="464" y="179" font-size="15" font-weight="600" fill="#1B3139" text-anchor="middle">Agent Bricks: Supervisor Agent</text>
+<text x="464" y="179" font-size="15" font-weight="600" fill="#1B3139" text-anchor="middle">Agent Bricks: Code-First Supervisor</text>
 <text x="464" y="200" font-size="10.5" font-weight="400" fill="#4D5157" text-anchor="middle">routes on where the answer lives, then loops until the question is covered</text>
 
 <!-- agent memory sidecar -->

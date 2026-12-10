@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
   <title id="title">Databricks on the cloud data and AI stack</title>
-  <desc id="description">The six stack layers with the main Databricks product in each. Apps: Genie One, Genie Agents, Genie Code, Genie App Builder. Agents: Agent Bricks, which covers the no-code builders, Databricks Apps, Model Serving, and managed memory. Context: Genie Ontology, Unity Catalog semantics, metric views. Operational data: Lakebase, Lakebase Search, Zerobus Ingest, Lakehouse//RT. Lakehouse: Delta Lake, Apache Iceberg, Unity Catalog, and no native graph engine. Infrastructure: AWS, Azure, Google Cloud, and no custom chips. Agent governance: Unity Gateway, Unity Catalog permissions, service policies, inference tables.</desc>
+  <desc id="description">The six stack layers with the main Databricks product in each. Apps: Genie One, Genie Agents, Genie Code, Genie App Builder. Agents: Agent Bricks, which covers the Agent Bricks CLI, Databricks Apps, Model Serving for models, and managed memory. Context: Genie Ontology, Unity Catalog semantics, metric views. Operational data: Lakebase, Lakebase Search, Zerobus Ingest, Lakehouse//RT. Lakehouse: Delta Lake, Apache Iceberg, Unity Catalog, and no native graph engine. Infrastructure: AWS, Azure, Google Cloud, and no custom chips. Agent governance: Unity Gateway, Unity Catalog permissions, service policies, inference tables.</desc>
   <defs>
     <filter id="shadow" x="-10%" y="-20%" width="120%" height="150%">
       <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.10"/>
@@ -41,7 +41,7 @@
   <text class="layer-name" text-anchor="start"><tspan x="92" y="351.4">Agents</tspan></text>
   <text class="layer-sub" text-anchor="start"><tspan x="92" y="378.4">on Agent Bricks</tspan></text>
   <rect class="ai-chip" x="340" y="332" width="208" height="46" rx="12"/>
-  <text class="chip-text" text-anchor="middle"><tspan x="444.0" y="362.0">No-code builders</tspan></text>
+  <text class="chip-text" text-anchor="middle"><tspan x="444.0" y="362.0">Agent Bricks CLI</tspan></text>
   <rect class="ai-chip" x="564" y="332" width="198" height="46" rx="12"/>
   <text class="chip-text" text-anchor="middle"><tspan x="663.0" y="362.0">Databricks Apps</tspan></text>
   <rect class="ai-chip" x="778" y="332" width="176" height="46" rx="12"/>
