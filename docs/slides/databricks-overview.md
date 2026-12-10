@@ -31,8 +31,8 @@ section.divider {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: #2563eb;
-  color: #eff6ff;
+  background: #45b3c6;
+  color: #ffffff;
 }
 
 section.divider h1 {
@@ -42,12 +42,12 @@ section.divider h1 {
 }
 
 section.divider p {
-  color: #dbeafe;
+  color: #ffffff;
   font-size: 1.05em;
 }
 
 section.divider::after {
-  color: #bfdbfe;
+  color: #ffffff;
 }
 </style>
 
